@@ -3,6 +3,7 @@ import { useStore } from './store/StoreContext'
 import Today from './components/Today'
 import History from './components/History'
 import Compare from './components/Compare'
+import Salary from './components/Salary'
 import Settings from './components/Settings'
 import Login from './components/Login'
 import DayEditor from './components/DayEditor'
@@ -12,6 +13,7 @@ const TABS = [
   { id: 'today', label: 'Today', icon: 'clock' },
   { id: 'history', label: 'History', icon: 'list' },
   { id: 'compare', label: 'Compare', icon: 'scale' },
+  { id: 'salary', label: 'Salary', icon: 'calc' },
 ]
 
 export default function App() {
@@ -61,11 +63,12 @@ export default function App() {
         {tab === 'today' && <Today onEdit={setEditing} />}
         {tab === 'history' && <History onEdit={setEditing} onAdd={() => setEditing(null)} />}
         {tab === 'compare' && <Compare onEdit={setEditing} />}
+        {tab === 'salary' && <Salary />}
       </main>
 
       {/* Mobile bottom nav */}
       <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-white/5 bg-zinc-950/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg sm:hidden">
-        <div className="grid grid-cols-3">
+        <div className="grid grid-cols-4">
           {TABS.map((t) => (
             <button key={t.id} onClick={() => setTab(t.id)}
               className={`flex flex-col items-center gap-1 py-3 text-[11px] font-medium transition ${tab === t.id ? 'text-emerald-300' : 'text-zinc-500'}`}>
